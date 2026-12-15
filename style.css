@@ -1,0 +1,134 @@
+/* 1. Osnovna pravila i zajednički elementi */
+* { box-sizing: border-box; }
+:root {
+  --tamna: #0B1957;
+  --plava: #426BC2;
+  --petal: #E8D9ED;
+  --krem: #F7F4ED;
+  --lavanda: #D2B3DB;
+  --svijetla: #E9F3FF;
+}
+body { margin: 0; font-family: Arial, sans-serif; font-size: 1rem; line-height: 1.6; color: var(--tamna); background: var(--krem); min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 2.6rem; margin: 1rem 0; }
+h2 { font-size: 1.8rem; margin: 0 0 1rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--tamna); }
+a:hover { color: var(--plava); }
+a:focus, input:focus, select:focus, textarea:focus, button:focus { outline: 0.2rem solid var(--plava); outline-offset: 0.15rem; }
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 0; }
+.okvir { width: 90%; max-width: 72rem; margin: 0 auto; }
+main { padding: 2rem 0; }
+main > section, main > article { margin-bottom: 2.5rem; }
+figcaption { font-size: 0.85rem; text-align: center; }
+.oznaka { font-size: 0.8rem; font-weight: bold; letter-spacing: 0.12rem; }
+.podnaslov { font-size: 1.15rem; }
+.panel { background: var(--petal); padding: 1.5rem; }
+.panel.plavi { background: var(--svijetla); }
+.panel.tamni { background: var(--tamna); color: var(--krem); }
+.mreza { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.kartica { background: var(--petal); padding: 1rem; }
+
+.kartica:nth-child(even) { background: var(--svijetla); }
+.kartica img { margin-bottom: 1rem; }
+.kartica h2 { font-size: 1.4rem; }
+button, .dugme { display: inline-flex; align-items: center; min-height: 44px; padding: 0.65rem 1rem; font: inherit; background: var(--tamna); color: var(--krem); border: 0; text-decoration: none; margin: 0.3rem 0.3rem 0.3rem 0; cursor: pointer; }
+button:hover, .dugme:hover { background: var(--plava); color: var(--krem); }
+
+/* 2. Header i navigacija */
+header { background: var(--tamna); color: var(--krem); }
+header { position: sticky; top: 0; z-index: 2; }
+.traka { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem; padding: 0.4rem 0; }
+.logo { font-size: 1.8rem; font-weight: bold; text-decoration: none; }
+nav ul { display: flex; flex-wrap: wrap; gap: 0.2rem; list-style: none; padding: 0; margin: 0; }
+nav a, .logo { display: flex; align-items: center; min-height: 44px; padding: 0 0.45rem; color: var(--krem); }
+nav a { font-size: 0.82rem; text-decoration: none; }
+nav a[aria-current="page"] { color: var(--lavanda); }
+nav a:hover, .logo:hover { color: var(--lavanda); }
+header a:focus, footer a:focus, .tamni a:focus { outline-color: var(--lavanda); }
+
+/* 3. Index – početna */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: center; padding: 2rem 0; }
+.hero h1 { font-size: 3.5rem; }
+.portret img { border-radius: 45% 45% 0 0; }
+fieldset { min-width: 0; border: 0.06rem solid var(--tamna); padding: 1rem; margin: 0 0 1rem; }
+label { display: block; margin-top: 0.7rem; }
+input, select, textarea { width: 100%; min-width: 0; min-height: 44px; padding: 0.5rem; font: inherit; color: var(--tamna); background: var(--krem); border: 0.06rem solid var(--tamna); }
+input:hover, select:hover, textarea:hover { border-color: var(--plava); }
+
+/* 4. O meni */
+.linija { border-left: 0.2rem solid var(--plava); padding-left: 1.5rem; }
+.linija article { margin-bottom: 1.5rem; border-bottom: 0.1rem solid var(--lavanda); }
+.skala { background: var(--lavanda); height: 0.6rem; margin-bottom: 1rem; }
+.nivo { background: var(--plava); height: 100%; }
+.n95 { width: 95%; } .n90 { width: 90%; } .n85 { width: 85%; }
+
+/* 5. Projekti i pojedinačni projekti */
+.kartica a img { width: 100%; height: 13rem; object-fit: cover; }
+
+.vise-slika {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    width: 100%;
+    max-width: none;
+}
+
+.vise-slika img {
+    width: 100%;
+    height: auto;
+}
+
+/* 6. Kutak za učenike */
+table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.9rem; }
+caption { font-weight: bold; text-align: left; padding-bottom: 0.5rem; }
+th, td { border: 0.06rem solid var(--plava); padding: 0.45rem; text-align: left; }
+thead { background: var(--tamna); color: var(--krem); }
+iframe { width: 100%; border: 0; }
+iframe { max-width: 100%; }
+
+/* 7. Blog i pojedinačne objave */
+.tekst-objave { width: 100%; max-width: 80rem; }
+.tekst-objave img { margin-bottom: 1.5rem; }
+.tekst-objave img { max-height: 32rem; object-fit: contain; }
+
+/* 8. Galerija */
+.galerija .kartica img { width: 100%; height: 14rem; object-fit: cover; }
+
+/* 9. Responsivnost */
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 5rem; }
+  .panel { padding: 2.5rem; }
+  nav a { font-size: 1rem; }
+}
+
+/* 10. Footer */
+footer { background: var(--tamna); color: var(--krem); }
+footer a, .tamni a { color: var(--krem); }
+footer a:hover, .tamni a:hover { color: var(--lavanda); }
+.podnozje { display: flex; flex-wrap: wrap; gap: 3rem; padding: 1.5rem 0; align-items: center; }
+.podnozje p { margin: 0 auto 0 0; }
+.podnozje a { display: flex; align-items: center; min-height: 44px; }
+.strelica { font-size: 1.6rem; text-decoration: none; }
+
+/* Poravnanje dugmadi u blog karticama */
+
+article.kartica {
+    display: flex;
+    flex-direction: column;
+}
+
+article.kartica > a.dugme {
+    margin-top: auto;
+    align-self: flex-start;
+}
+.video-projekta {
+    display: block;
+    width: 100%;
+    max-width: 60rem;
+    height: auto;
+    margin: 2rem auto;
+}
