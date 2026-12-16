@@ -61,9 +61,36 @@ input:hover, select:hover, textarea:hover { border-color: var(--plava); }
 /* 4. O meni */
 .linija { border-left: 0.2rem solid var(--plava); padding-left: 1.5rem; }
 .linija article { margin-bottom: 1.5rem; border-bottom: 0.1rem solid var(--lavanda); }
-.skala { background: var(--lavanda); height: 0.6rem; margin-bottom: 1rem; }
-.nivo { background: var(--plava); height: 100%; }
-.n95 { width: 95%; } .n90 { width: 90%; } .n85 { width: 85%; }
+/* Animirani prikaz vještina */
+
+.skala {
+    background: var(--lavanda);
+    height: 0.6rem;
+    margin-bottom: 1rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.nivo {
+    background: var(--plava);
+    height: 100%;
+    width: 0;
+    border-radius: 1rem;
+    transition: width 1.2s ease;
+}
+
+.vjestina:hover .nivo.n95 {
+    width: 95%;
+}
+
+.vjestina:hover .nivo.n90 {
+    width: 90%;
+}
+
+.vjestina:hover .nivo.n85 {
+    width: 85%;
+}
+
 
 /* 5. Projekti i pojedinačni projekti */
 .kartica a img { width: 100%; height: 13rem; object-fit: cover; }
